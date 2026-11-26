@@ -1,24 +1,38 @@
 # project-flow-diagram
 
-Skill pour agents de code : transformer n'importe quel plan de projet (rénovation, bricolage/DIY, prototypage matériel, chantier…) en un **diagramme visuel de flux de tâches, de dépendances et de durées**, inspiré de la logique de lecture gauche-à-droite d'une image de référence (mosaïque type treemap).
+A skill for coding agents (Pi, Claude Code, …): turn any project plan — renovation, DIY, hardware prototyping, construction site — into a **left-to-right visual flow diagram** of tasks, dependencies and durations, in the mosaic style of a reference layout: grouped inputs at the far left, each action block vertically engulfing everything to its left it depends on, highlighted delivery block at the right.
 
-## Principe
+## How it works
 
-- **Lecture strictement de gauche à droite** : chaque bloc d'action englobe verticalement tout ce qui se trouve à sa gauche et dont il dépend.
-- **Colonne d'entrée** : intrants et prérequis, quantité à gauche / intitulé à droite, regroupés par première tâche consommatrice.
-- **Colonnes de progression** : tâches avec verbe d'action, durée explicite (travail actif ≠ attente/séchage/livraison) et 1–3 lignes de contraintes.
-- **Dernière colonne** : bloc de livraison/mise en service en teinte pastel.
-- Convergences honnêtes (pas de flèches factices), chemin critique repérable, ligne par ligne actionnable.
+- **Reads strictly left to right**: every action block vertically engulfs everything to its left it directly depends on — the block's height *is* the dependency.
+- **Inputs column**: quantity/spec on the left, label on the right, grouped by the first task that consumes them.
+- **Progression blocks**: bold action verb, visible duration (active work vs. drying/curing/supplier waits shown explicitly), 1–3 short constraint lines.
+- **Convergence**: a task needing several branches spans all of them; branches that aren't real prerequisites are never merged in.
+- **Final block**: delivery / final acceptance, pastel-tinted, with acceptance criteria.
+- The header's total duration is **computed from the critical path**, never asserted.
 
-## Contenu
+## Single source of truth
 
-- [`SKILL.md`](./SKILL.md) — les règles complètes du skill.
-- [`template.html`](./template.html) — gabarit HTML/CSS grid réutilisable (`grid-row: span N` matérialise l'englobement vertical de l'amont).
-- [`exemple.svg`](./exemple.svg) — rendu de référence (rénovation d'une chambre).
+The diagram is **declared once and rendered** — spans are never hand-computed:
 
-## Installation
+- [`flow.json`](./flow.json) — the project as data: blocks with `title`, `duration`, `constraints`, `critical`, and `covers[]` (the blocks to the left it depends on / engulfs).
+- [`render.js`](./render.js) — derives each block's row extent from its `covers`, validates the left-to-right rules (overlaps, unknown or non-left dependencies → hard errors), and emits a self-contained HTML diagram plus an accessible table.
+- [`example.html`](./example.html) — the rendered worked example (bedroom renovation).
 
-Copier le dossier du skill dans le répertoire des skills de l'agent :
+```sh
+node render.js flow.json example.html
+```
+
+## Install
+
+### npm
+
+```sh
+npx project-flow-diagram            # → ~/.agents/skills/project-flow-diagram/
+npx project-flow-diagram --claude   # → ~/.claude/skills/project-flow-diagram/
+```
+
+### Manually
 
 ```sh
 git clone https://github.com/rzph/project-flow-diagram
@@ -26,8 +40,8 @@ mkdir -p ~/.agents/skills
 cp -r project-flow-diagram ~/.agents/skills/
 ```
 
-Redémarrer la session de l'agent, puis soumettre un projet ou une liste de tâches : le skill produit le diagramme (image si un outil image est disponible, sinon SVG/HTML/CSS propre + tableau accessible).
+Restart the agent session, then submit a project or a task list — the skill answers with the diagram (French by default, metric units, explicit durations).
 
-## Licence
+## License
 
-MIT
+MIT — see [LICENSE](./LICENSE).

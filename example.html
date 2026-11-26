@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bedroom renovation (12 m²)</title>
+<style>
+  :root{--ink:#1a1a1a;--line:#8a8a8a;--input:#f2efe4;--action:#fff;--final:#e4efd9;--bg:#fafafa}
+  *{box-sizing:border-box}
+  body{margin:0;padding:24px;background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif}
+  h1{font-size:26px;margin:0 0 4px}
+  .meta{font-size:13px;color:#444;margin:0 0 16px}
+  .flow{display:grid;grid-template-rows:repeat(8,52px);grid-auto-columns:1fr;gap:6px}
+  .block{border:1.5px solid var(--line);background:var(--action);padding:8px 10px;font-size:12.5px;line-height:1.35;overflow:hidden}
+  .block h3{margin:0 0 2px;font-size:14px}
+  .block .dur{display:inline-block;font-weight:700;font-size:12px;background:#f5f5f5;border:1px solid #ddd;border-radius:3px;padding:0 5px;margin-bottom:3px}
+  .block p{margin:0}
+  .in{background:var(--input);display:flex;flex-direction:column;justify-content:space-around;gap:2px}
+  .in .item{font-size:12px}
+  .in .item b{font-size:12px}
+  .wait{border-style:dashed}
+  .crit{border-width:2.5px;border-color:#333}
+  .final{background:var(--final);border-color:#7ba05b}
+  table{border-collapse:collapse;font-size:12.5px;margin-top:20px;width:100%}
+  th,td{border:1px solid #ccc;padding:4px 8px;text-align:left}
+  th{background:#eee}
+</style>
+</head>
+<body>
+<h1>Bedroom renovation (12 m²)</h1>
+<p class="meta">Total: ≈ 6–7 calendar days from approval request (48 h landlord lead + ~3–4 working days on site incl. 24 h drying) · Budget: €1,500 · Reads left to right: each block depends on and engulfs the results of everything to its left.</p>
+<div class="flow">
+<div class="block in" style="grid-column:1;grid-row:1/7"><div class="item"><b>1 roll</b> wallpaper</div><div class="item"><b>1 kg</b> wallpaper paste</div><div class="item"><b>1</b> pasting table</div><div class="item"><b>5 L</b> wall paint</div><div class="item"><b>1</b> roller + tray</div><div class="item"><b>3 sheets</b> grit-120 sandpaper</div></div>
+<div class="block in" style="grid-column:1;grid-row:7/9"><div class="item"><b>—</b> landlord contact (written approval)</div><div class="item"><b>—</b> room vacant — date confirmed</div></div>
+<div class="block wait crit" style="grid-column:2;grid-row:7/9">
+      <h3>Get landlord approval</h3><span class="dur">48 h (lead time)</span>
+      <p>Blocking wait before any site work</p>
+    </div>
+<div class="block crit" style="grid-column:3;grid-row:1/9">
+      <h3>Strip walls</h3><span class="dur">3–4 h</span>
+      <p>Steam stripper; score old paint first<br>Kill power to wall sockets before starting</p>
+    </div>
+<div class="block crit" style="grid-column:4;grid-row:1/9">
+      <h3>Skim coat</h3><span class="dur">4–6 h</span>
+      <p>Flatness &lt; 3 mm / 2 m, aluminium rule</p>
+    </div>
+<div class="block wait crit" style="grid-column:5;grid-row:1/9">
+      <h3>Dry</h3><span class="dur">24 h min (cure)</span>
+      <p>Hygrometry &lt; 65 %, window ajar<br>Parallel: buy skirting boards now</p>
+    </div>
+<div class="block crit" style="grid-column:6;grid-row:1/9">
+      <h3>Sand</h3><span class="dur">2 h</span>
+      <p>Grit 120, dust off completely</p>
+    </div>
+<div class="block crit" style="grid-column:7;grid-row:1/9">
+      <h3>Paint</h3><span class="dur">2 × 3 h</span>
+      <p>Two crossed coats, 4 h between coats</p>
+    </div>
+<div class="block crit" style="grid-column:8;grid-row:1/6">
+      <h3>Hang wallpaper</h3><span class="dur">5–6 h</span>
+      <p>Match the pattern, chase out bubbles</p>
+    </div>
+<div class="block" style="grid-column:8;grid-row:6/9">
+      <h3>Fit skirting boards</h3><span class="dur">2 h</span>
+      <p>45° corners, secret nailing</p>
+    </div>
+<div class="block final crit" style="grid-column:9;grid-row:1/9">
+      <h3>Final acceptance</h3><span class="dur">1 h</span>
+      <p>Raking-light check, cleanliness<br>Room back in service</p>
+    </div>
+</div>
+<table>
+<tr><th>Task</th><th>Depends on</th><th>Duration</th><th>Constraints</th></tr>
+<tr><td><b>Get landlord approval</b></td><td>admin</td><td>48 h (lead time)</td><td>Blocking wait before any site work</td></tr>
+<tr><td><b>Strip walls</b></td><td>materials, approval</td><td>3–4 h</td><td>Steam stripper; score old paint first; Kill power to wall sockets before starting</td></tr>
+<tr><td><b>Skim coat</b></td><td>strip</td><td>4–6 h</td><td>Flatness &lt; 3 mm / 2 m, aluminium rule</td></tr>
+<tr><td><b>Dry</b></td><td>skim</td><td>24 h min (cure)</td><td>Hygrometry &lt; 65 %, window ajar; Parallel: buy skirting boards now</td></tr>
+<tr><td><b>Sand</b></td><td>dry</td><td>2 h</td><td>Grit 120, dust off completely</td></tr>
+<tr><td><b>Paint</b></td><td>sand</td><td>2 × 3 h</td><td>Two crossed coats, 4 h between coats</td></tr>
+<tr><td><b>Hang wallpaper</b></td><td>paint</td><td>5–6 h</td><td>Match the pattern, chase out bubbles</td></tr>
+<tr><td><b>Fit skirting boards</b></td><td>paint</td><td>2 h</td><td>45° corners, secret nailing</td></tr>
+<tr><td><b>Final acceptance</b></td><td>wallpaper, skirting</td><td>1 h</td><td>Raking-light check, cleanliness; Room back in service</td></tr>
+</table>
+</body>
+</html>

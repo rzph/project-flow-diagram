@@ -1,0 +1,35 @@
+{
+  "name": "project-flow-diagram",
+  "version": "1.0.0",
+  "description": "Skill for coding agents: turn any project plan into a left-to-right visual flow diagram of tasks, dependencies and durations — declared once as data, rendered to HTML with spans derived from dependencies.",
+  "license": "MIT",
+  "bin": {
+    "project-flow-diagram": "bin.js"
+  },
+  "files": [
+    "SKILL.md",
+    "render.js",
+    "flow.json",
+    "example.html",
+    "README.md",
+    "LICENSE",
+    "bin.js"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rzph/project-flow-diagram.git"
+  },
+  "keywords": [
+    "skill",
+    "project-planning",
+    "flow-diagram",
+    "dependencies",
+    "critical-path",
+    "agent",
+    "pi",
+    "claude-code"
+  ],
+  "engines": {
+    "node": ">=14"
+  }
+}
