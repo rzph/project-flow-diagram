@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabarit — Diagramme de flux de projet</title>
+<style>
+  :root{
+    --ink:#1a1a1a; --line:#8a8a8a; --input:#f2efe4; --action:#ffffff;
+    --final:#e4efd9; --bg:#fafafa;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:24px;background:var(--bg);color:var(--ink);
+       font-family:"Helvetica Neue",Arial,sans-serif}
+  h1{font-size:26px;margin:0 0 4px}
+  .meta{font-size:13px;color:#444;margin-bottom:16px}
+  .meta em{font-style:normal;font-weight:600}
+
+  /* Une colonne = une phase ; un bloc = grid-row: span N (englobe l'amont) */
+  .flow{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;
+        grid-template-rows:repeat(8, 52px);gap:6px;align-items:stretch}
+  .block{border:1.5px solid var(--line);background:var(--action);
+         padding:8px 10px;font-size:12.5px;line-height:1.35;overflow:hidden}
+  .block h3{margin:0 0 2px;font-size:14px}
+  .block .dur{display:inline-block;font-weight:700;font-size:12px;
+              background:#f5f5f5;border:1px solid #ddd;border-radius:3px;
+              padding:0 5px;margin-bottom:3px}
+  .block p{margin:0}
+  .in{background:var(--input);display:flex;flex-direction:column;
+      justify-content:center;gap:2px}
+  .in b{font-size:12.5px}
+  .in span{font-size:12px}
+  .final{background:var(--final);border-color:#7ba05b}
+  .wait{border-style:dashed}           /* temps d'attente (séchage, livraison) */
+  .crit{border-width:2.5px;border-color:#333} /* chemin critique */
+
+  table.tbl{border-collapse:collapse;font-size:12.5px;margin-top:20px;width:100%}
+  .tbl th,.tbl td{border:1px solid #ccc;padding:4px 8px;text-align:left}
+  .tbl th{background:#eee}
+</style>
+</head>
+<body>
+
+<h1>[Titre du projet]</h1>
+<p class="meta"><em>[Durée totale]</em> · <em>[Budget/contexte]</em> ·
+Lecture de gauche à droite : chaque bloc dépend de tout ce qui se trouve à sa gauche et en regroupe les résultats.</p>
+
+<div class="flow">
+  <!-- Colonne 1 : intrants, regroupés par première tâche consommatrice -->
+  <div class="block in" style="grid-row:span 2"><b>[Qté]</b> <span>[Matériau/spéc.]</span></div>
+  <div class="block in" style="grid-row:span 1"><b>[Qté]</b> <span>[Matériau/spéc.]</span></div>
+  <div class="block in" style="grid-row:span 2"><b>[Qté]</b> <span>[Matériau/spéc.]</span></div>
+  <div class="block in" style="grid-row:span 3"><b>[Qté]</b> <span>[Prérequis/info]</span></div>
+
+  <!-- Colonne 2 : premières tâches, chacune sur sa ligne -->
+  <div class="block crit" style="grid-row:span 3">
+    <h3>[Verbe d'action 1]</h3><span class="dur">[X h]</span>
+    <p>[Contrainte / critère, 1–3 lignes courtes]</p>
+  </div>
+  <div class="block" style="grid-row:span 2">
+    <h3>[Verbe d'action 2]</h3><span class="dur">[X h]</span>
+    <p>[Contrainte]</p>
+  </div>
+  <div class="block" style="grid-row:span 3">
+    <h3>[Verbe d'action 3]</h3><span class="dur">[X j]</span>
+    <p>[Contrainte]</p>
+  </div>
+
+  <!-- Colonne 3 : convergence — le bloc couvre TOUTES ses branches entrantes -->
+  <div class="block crit" style="grid-row:span 5">
+    <h3>[Verbe — converge 2 branches]</h3><span class="dur">[X h]</span>
+    <p>[Contrainte]</p>
+  </div>
+  <!-- Tâche indépendante, branche parallèle -->
+  <div class="block" style="grid-row:span 3">
+    <h3>[Verbe — parallèle]</h3><span class="dur">[X j]</span>
+    <p>[Contrainte]</p>
+  </div>
+
+  <!-- Colonne 4 : attente explicite (dashed) puis reprise -->
+  <div class="block wait" style="grid-row:span 5">
+    <h3>[Sécher / Livraison fournisseur]</h3><span class="dur">[X h min]</span>
+    <p>[Parallèle possible pendant l'attente : …]</p>
+  </div>
+  <div class="block crit" style="grid-row:span 3">
+    <h3>[Verbe]</h3><span class="dur">[X h]</span>
+    <p>[Contrainte]</p>
+  </div>
+
+  <!-- Dernière colonne : livraison / mise en service (pastel) -->
+  <div class="block final crit" style="grid-row:span 8">
+    <h3>[Recette / Mise en service]</h3><span class="dur">[X h]</span>
+    <p>[Critères de recette : …]</p>
+  </div>
+</div>
+
+<!-- Complément accessible : liste tabulée -->
+<table class="tbl">
+  <tr><th>Tâche</th><th>Dépend de</th><th>Durée</th><th>Contraintes</th></tr>
+  <tr><td>[Verbe 1]</td><td>[Intrants a, b]</td><td>[X h]</td><td>[…]</td></tr>
+  <tr><td>[Verbe — converge]</td><td>[Verbe 1, Verbe 2]</td><td>[X h]</td><td>[…]</td></tr>
+  <tr><td>[Attente]</td><td>[Convergence]</td><td>[X h min]</td><td>[Parallèle possible : …]</td></tr>
+  <tr><td>[Recette]</td><td>[tout]</td><td>[X h]</td><td>[…]</td></tr>
+</table>
+
+</body>
+</html>
