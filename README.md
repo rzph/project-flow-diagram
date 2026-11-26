@@ -9,19 +9,22 @@ A skill for coding agents (Pi, Claude Code, …): turn any project plan — reno
 - **Progression blocks**: bold action verb, visible duration (active work vs. drying/curing/supplier waits shown explicitly), 1–3 short constraint lines.
 - **Convergence**: a task needing several branches spans all of them; branches that aren't real prerequisites are never merged in.
 - **Final block**: delivery / final acceptance, pastel-tinted, with acceptance criteria.
-- The header's total duration is **computed from the critical path**, never asserted.
+- **Milestones**: zero-duration checkpoints (gates, inspections, sign-offs) rendered as slim accent-colored bars with "—" as their table duration.
+- The header's total duration is **computed from the critical path** — `hours: [min, max]` per block, waits included — never asserted.
 
 ## Single source of truth
 
 The diagram is **declared once and rendered** — spans are never hand-computed:
 
-- [`flow.json`](./flow.json) — the project as data: blocks with `title`, `duration`, `constraints`, `critical`, and `covers[]` (the blocks to the left it depends on / engulfs).
-- [`render.js`](./render.js) — derives each block's row extent from its `covers`, validates the left-to-right rules (overlaps, unknown or non-left dependencies → hard errors), and emits a self-contained HTML diagram plus an accessible table.
+- [`flow.json`](./flow.json) — the project as data: blocks of type `input`, `task`, `wait`, `final` or `milestone` (a zero-duration checkpoint), with `title`, `duration`, `constraints`, optional `hours: [min, max]` weights, and `covers[]` (the blocks to the left it depends on / engulfs).
+- [`render.js`](./render.js) — derives each block's row extent from its `covers`, validates the left-to-right rules and the spec contract (overlaps, unknown or non-left dependencies, unknown `type`, `hours` on an input → hard errors), derives the critical path from `hours`, and emits a self-contained HTML diagram plus an accessible table.
 - [`example.html`](./example.html) — the rendered worked example (bedroom renovation).
 
 ```sh
 node render.js flow.json example.html
 ```
+
+`npm test` re-renders the worked example and fails if the committed `example.html` drifts from `flow.json` (also checks the derived critical path/total and the spec validations).
 
 ## Install
 

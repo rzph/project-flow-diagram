@@ -6,6 +6,9 @@
   "bin": {
     "project-flow-diagram": "bin.js"
   },
+  "scripts": {
+    "test": "node test.js"
+  },
   "files": [
     "SKILL.md",
     "render.js",

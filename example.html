@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bedroom renovation (12 m²)</title>
 <style>
-  :root{--ink:#1a1a1a;--line:#8a8a8a;--input:#f2efe4;--action:#fff;--final:#e4efd9;--bg:#fafafa}
+  :root{--ink:#1a1a1a;--line:#8a8a8a;--input:#f2efe4;--action:#fff;--final:#e4efd9;--accent:#b45309;--bg:#fafafa}
   *{box-sizing:border-box}
   body{margin:0;padding:24px;background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif}
   h1{font-size:26px;margin:0 0 4px}
@@ -20,6 +20,7 @@
   .in .item b{font-size:12px}
   .wait{border-style:dashed}
   .crit{border-width:2.5px;border-color:#333}
+  .milestone{border-color:var(--accent);color:var(--accent);text-align:center}
   .final{background:var(--final);border-color:#7ba05b}
   table{border-collapse:collapse;font-size:12.5px;margin-top:20px;width:100%}
   th,td{border:1px solid #ccc;padding:4px 8px;text-align:left}
@@ -28,7 +29,7 @@
 </head>
 <body>
 <h1>Bedroom renovation (12 m²)</h1>
-<p class="meta">Total: ≈ 6–7 calendar days from approval request (48 h landlord lead + ~3–4 working days on site incl. 24 h drying) · Budget: €1,500 · Reads left to right: each block depends on and engulfs the results of everything to its left.</p>
+<p class="meta">Total: 93–97 h from approval request — landlord lead + on-site work incl. drying · Budget: €1,500 · Read: left to right — each block depends on and engulfs the results of everything to its left.</p>
 <div class="flow">
 <div class="block in" style="grid-column:1;grid-row:1/7"><div class="item"><b>1 roll</b> wallpaper</div><div class="item"><b>1 kg</b> wallpaper paste</div><div class="item"><b>1</b> pasting table</div><div class="item"><b>5 L</b> wall paint</div><div class="item"><b>1</b> roller + tray</div><div class="item"><b>3 sheets</b> grit-120 sandpaper</div></div>
 <div class="block in" style="grid-column:1;grid-row:7/9"><div class="item"><b>—</b> landlord contact (written approval)</div><div class="item"><b>—</b> room vacant — date confirmed</div></div>
@@ -56,15 +57,16 @@
       <h3>Paint</h3><span class="dur">2 × 3 h</span>
       <p>Two crossed coats, 4 h between coats</p>
     </div>
-<div class="block crit" style="grid-column:8;grid-row:1/6">
+<div class="block milestone crit" style="grid-column:8;grid-row:1/9"><h3>⚑ Paint inspected — colour validated</h3><p>Raking light, colour match under daylight</p></div>
+<div class="block crit" style="grid-column:9;grid-row:1/6">
       <h3>Hang wallpaper</h3><span class="dur">5–6 h</span>
       <p>Match the pattern, chase out bubbles</p>
     </div>
-<div class="block" style="grid-column:8;grid-row:6/9">
+<div class="block" style="grid-column:9;grid-row:6/9">
       <h3>Fit skirting boards</h3><span class="dur">2 h</span>
       <p>45° corners, secret nailing</p>
     </div>
-<div class="block final crit" style="grid-column:9;grid-row:1/9">
+<div class="block final crit" style="grid-column:10;grid-row:1/9">
       <h3>Final acceptance</h3><span class="dur">1 h</span>
       <p>Raking-light check, cleanliness<br>Room back in service</p>
     </div>
@@ -77,7 +79,8 @@
 <tr><td><b>Dry</b></td><td>skim</td><td>24 h min (cure)</td><td>Hygrometry &lt; 65 %, window ajar; Parallel: buy skirting boards now</td></tr>
 <tr><td><b>Sand</b></td><td>dry</td><td>2 h</td><td>Grit 120, dust off completely</td></tr>
 <tr><td><b>Paint</b></td><td>sand</td><td>2 × 3 h</td><td>Two crossed coats, 4 h between coats</td></tr>
-<tr><td><b>Hang wallpaper</b></td><td>paint</td><td>5–6 h</td><td>Match the pattern, chase out bubbles</td></tr>
+<tr><td><b>Paint inspected — colour validated</b></td><td>paint</td><td>—</td><td>Raking light, colour match under daylight</td></tr>
+<tr><td><b>Hang wallpaper</b></td><td>inspection</td><td>5–6 h</td><td>Match the pattern, chase out bubbles</td></tr>
 <tr><td><b>Fit skirting boards</b></td><td>paint</td><td>2 h</td><td>45° corners, secret nailing</td></tr>
 <tr><td><b>Final acceptance</b></td><td>wallpaper, skirting</td><td>1 h</td><td>Raking-light check, cleanliness; Room back in service</td></tr>
 </table>
