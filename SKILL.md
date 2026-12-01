@@ -1,6 +1,12 @@
 ---
 name: project-flow-diagram
-description: Turn any project plan (renovation, DIY, hardware prototyping, construction site) into a left-to-right visual flow diagram of tasks, milestones, dependencies and durations — mosaic-style: grouped inputs at the far left, each action block vertically engulfing everything to its left it depends on, highlighted delivery block at the right. Use whenever the user submits a project, a task list, or a planning request; deliver a diagram, not prose.
+description: >-
+  Turn any project plan (renovation, DIY, hardware prototyping, construction site)
+  into a left-to-right visual flow diagram of tasks, milestones, dependencies and
+  durations — mosaic-style: grouped inputs at the far left, each action block
+  vertically engulfing everything to its left it depends on, highlighted delivery
+  block at the right. Use whenever the user submits a project, a task list, or a
+  planning request; deliver a diagram, not prose.
 ---
 
 # project-flow-diagram
